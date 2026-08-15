@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000" width="800" height="1000">
+    <defs>
+      <radialGradient id="bgxiaomi16pro2" cx="50%" cy="38%" r="75%">
+        <stop offset="0%" stop-color="#ffffff"/>
+        <stop offset="55%" stop-color="#f6f6f7"/>
+        <stop offset="100%" stop-color="#ececee"/>
+      </radialGradient>
+      <radialGradient id="glowxiaomi16pro2" cx="50%" cy="34%" r="45%">
+        <stop offset="0%" stop-color="#ff6900" stop-opacity="0.16"/>
+        <stop offset="100%" stop-color="#ff6900" stop-opacity="0"/>
+      </radialGradient>
+    </defs>
+    <rect width="800" height="1000" fill="url(#bgxiaomi16pro2)"/>
+    <ellipse cx="400" cy="360" rx="360" ry="360" fill="url(#glowxiaomi16pro2)"/>
+    <ellipse cx="400" cy="895" rx="220" ry="26" fill="#000000" opacity="0.06"/>
+  
+    <defs>
+      <linearGradient id="bbodyxiaomi16pro2" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0%" stop-color="#1b1c1e"/>
+        <stop offset="100%" stop-color="#1b1c1e" stop-opacity="0.85"/>
+      </linearGradient>
+      <radialGradient id="lensxiaomi16pro2" cx="35%" cy="30%" r="75%">
+        <stop offset="0%" stop-color="#5b5b60"/>
+        <stop offset="100%" stop-color="#0a0a0b"/>
+      </radialGradient>
+    </defs>
+    <rect x="255" y="140" width="290" height="620" rx="58" fill="url(#bbodyxiaomi16pro2)" stroke="#000000" stroke-opacity="0.08"/>
+    <rect x="288" y="176" width="150" height="150" rx="34" fill="#000000" opacity="0.16"/>
+    <circle cx="333" cy="221" r="30" fill="url(#lensxiaomi16pro2)"/>
+    <circle cx="333" cy="221" r="30" fill="none" stroke="#ff6900" stroke-opacity="0.35" stroke-width="2"/>
+    <circle cx="393" cy="221" r="24" fill="url(#lensxiaomi16pro2)"/>
+    <circle cx="333" cy="281" r="24" fill="url(#lensxiaomi16pro2)"/>
+    <circle cx="393" cy="281" r="16" fill="#e9e9ea" opacity="0.85"/>
+    <text x="400" y="700" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-size="18" letter-spacing="3" fill="#ffffff" opacity="0.5">XIAOMI</text>
+  </svg>
