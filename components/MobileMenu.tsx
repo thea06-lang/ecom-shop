@@ -2,7 +2,7 @@
 
 import { useEffect } from "react";
 import Link from "next/link";
-import { X, ChevronRight, Heart, GitCompareArrows } from "lucide-react";
+import { X, ChevronRight, Heart, GitCompareArrows, Receipt } from "lucide-react";
 import { brands } from "@/data/brands";
 
 const LINKS = [
@@ -103,6 +103,13 @@ export default function MobileMenu({
               className="flex items-center gap-2.5 rounded-xl px-3 py-3 text-sm font-medium transition-colors hover:bg-surface"
             >
               <GitCompareArrows size={16} /> Compare
+            </Link>
+            <Link
+              href="/orders"
+              onClick={onClose}
+              className="flex items-center gap-2.5 rounded-xl px-3 py-3 text-sm font-medium transition-colors hover:bg-surface"
+            >
+              <Receipt size={16} /> Order History
             </Link>
           </div>
         </nav>

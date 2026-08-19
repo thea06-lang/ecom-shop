@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
-import { Search, Heart, ShoppingBag, Menu, ChevronDown } from "lucide-react";
+import { Search, Heart, ShoppingBag, Menu, ChevronDown, Receipt } from "lucide-react";
 import { useCart } from "@/hooks/useCart";
 import { useWishlist } from "@/hooks/useWishlist";
 import { brands } from "@/data/brands";
@@ -119,6 +119,13 @@ export default function Navbar() {
                   {productIds.length}
                 </span>
               )}
+            </Link>
+            <Link
+              href="/orders"
+              aria-label="Order History"
+              className="hidden h-10 w-10 items-center justify-center rounded-full text-foreground/80 transition-colors hover:bg-surface hover:text-foreground sm:flex"
+            >
+              <Receipt size={19} />
             </Link>
             <button
               type="button"

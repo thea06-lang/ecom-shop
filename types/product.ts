@@ -42,6 +42,33 @@ export interface CartItem {
   quantity: number;
 }
 
+export type OrderStatus = "Pending" | "Processing" | "Completed" | "Cancelled";
+
+export interface OrderItem {
+  productId: number;
+  slug: string;
+  name: string;
+  brand: string;
+  image: string;
+  color: string;
+  storage: string;
+  ram: string;
+  unitPrice: number;
+  quantity: number;
+  itemTotal: number;
+}
+
+export interface Order {
+  id: string;
+  date: string;
+  items: OrderItem[];
+  subtotal: number;
+  shipping: number;
+  discount: number;
+  total: number;
+  status: OrderStatus;
+}
+
 export type SortOption =
   | "featured"
   | "newest"

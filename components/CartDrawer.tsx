@@ -97,7 +97,8 @@ export default function CartDrawer() {
                             type="button"
                             aria-label="Decrease quantity"
                             onClick={() => updateQuantity(key, item.quantity - 1)}
-                            className="flex h-7 w-7 items-center justify-center rounded-full transition-colors hover:bg-surface"
+                            disabled={item.quantity <= 1}
+                            className="flex h-7 w-7 items-center justify-center rounded-full transition-colors hover:bg-surface disabled:opacity-30 disabled:hover:bg-transparent"
                           >
                             <Minus size={12} />
                           </button>
@@ -114,7 +115,7 @@ export default function CartDrawer() {
                           </button>
                         </div>
                         <span className="text-sm font-semibold">
-                          {formatPrice(item.price * item.quantity)}
+                          {formatPrice(item.price)} <span className="text-muted font-normal">× {item.quantity}</span>
                         </span>
                       </div>
                     </div>

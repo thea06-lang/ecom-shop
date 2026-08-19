@@ -5,14 +5,22 @@ import Image from "next/image";
 import Link from "next/link";
 import { Minus, Plus, ShoppingBag, Trash2, CheckCircle2 } from "lucide-react";
 import { useCart } from "@/hooks/useCart";
+import { useOrders } from "@/hooks/useOrders";
 import { formatPrice } from "@/lib/format";
 
 export default function CartPage() {
   const { items, updateQuantity, removeFromCart, clearCart, lineKeyOf, subtotal, shipping, total, totalItems } =
     useCart();
-  const [checkedOut, setCheckedOut] = useState(false);
+  const { createOrder } = useOrders();
+  const [placedOrderId, setPlacedOrderId] = useState<string | null>(null);
 
-  if (checkedOut) {
+  const handleCheckout = () => {
+    const order = createOrder(items, { subtotal, shipping, discount: 0, total });
+    clearCart();
+    setPlacedOrderId(order.id);
+  };
+
+  if (placedOrderId) {
     return (
       <div className="mx-auto flex max-w-xl flex-col items-center gap-4 px-4 py-24 text-center">
         <div className="flex h-16 w-16 items-center justify-center rounded-full bg-accent/10 text-accent">
@@ -20,14 +28,23 @@ export default function CartPage() {
         </div>
         <h1 className="text-2xl font-semibold tracking-tight">Order placed!</h1>
         <p className="text-sm text-muted">
-          This is a demo checkout — no payment was processed. Thanks for trying Nexora.
+          This is a demo checkout — no payment was processed. Your order{" "}
+          <span className="font-medium text-foreground">{placedOrderId}</span> has been saved to your order history.
         </p>
-        <Link
-          href="/products"
-          className="mt-2 rounded-full bg-foreground px-6 py-3 text-sm font-medium text-background transition-opacity hover:opacity-85"
-        >
-          Continue Shopping
-        </Link>
+        <div className="mt-2 flex flex-wrap items-center justify-center gap-3">
+          <Link
+            href={`/orders/${placedOrderId}`}
+            className="rounded-full bg-foreground px-6 py-3 text-sm font-medium text-background transition-opacity hover:opacity-85"
+          >
+            View Order
+          </Link>
+          <Link
+            href="/products"
+            className="rounded-full border border-border px-6 py-3 text-sm font-medium text-foreground transition-colors hover:border-foreground"
+          >
+            Continue Shopping
+          </Link>
+        </div>
       </div>
     );
   }
@@ -94,7 +111,8 @@ export default function CartPage() {
                         type="button"
                         aria-label="Decrease quantity"
                         onClick={() => updateQuantity(key, item.quantity - 1)}
-                        className="flex h-9 w-9 items-center justify-center rounded-full transition-colors hover:bg-surface"
+                        disabled={item.quantity <= 1}
+                        className="flex h-9 w-9 items-center justify-center rounded-full transition-colors hover:bg-surface disabled:opacity-30 disabled:hover:bg-transparent"
                       >
                         <Minus size={14} />
                       </button>
@@ -108,7 +126,9 @@ export default function CartPage() {
                         <Plus size={14} />
                       </button>
                     </div>
-                    <span className="font-semibold">{formatPrice(item.price * item.quantity)}</span>
+                    <span className="font-semibold">
+                      {formatPrice(item.price)} <span className="text-muted font-normal">× {item.quantity}</span>
+                    </span>
                   </div>
                 </div>
               </li>
@@ -134,7 +154,7 @@ export default function CartPage() {
           </div>
           <button
             type="button"
-            onClick={() => setCheckedOut(true)}
+            onClick={handleCheckout}
             className="mt-6 w-full rounded-full bg-foreground py-3.5 text-sm font-medium text-background transition-transform duration-200 hover:scale-[1.02] active:scale-95"
           >
             Checkout

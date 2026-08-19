@@ -24,6 +24,7 @@ const COLUMNS = [
   {
     title: "Support",
     links: [
+      { label: "Order History", href: "/orders" },
       { label: "Contact", href: "#" },
       { label: "Shipping", href: "#" },
       { label: "Returns", href: "#" },

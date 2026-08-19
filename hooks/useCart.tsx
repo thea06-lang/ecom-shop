@@ -97,10 +97,12 @@ export function CartProvider({ children }: { children: ReactNode }) {
   };
 
   const updateQuantity = (key: string, quantity: number) => {
-    setItems((prev) => {
-      if (quantity <= 0) return prev.filter((i) => lineKey(i) !== key);
-      return prev.map((i) => (lineKey(i) === key ? { ...i, quantity } : i));
-    });
+    // Quantity can never drop below 1 here — removing a line item is a
+    // separate, explicit action via removeFromCart.
+    const clamped = Math.max(1, quantity);
+    setItems((prev) =>
+      prev.map((i) => (lineKey(i) === key ? { ...i, quantity: clamped } : i))
+    );
   };
 
   const clearCart = () => setItems([]);
